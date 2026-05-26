@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewTab - Unlimited Links</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Extension title -->
+    <div class="extension-title">
+      <span class="title-text">NewTab: Unlimited Links</span>
+    </div>
+
+    <!-- Top right buttons -->
+    <div class="top-actions">
+      <button id="exportBtn" class="top-btn" title="Export links">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </button>
+      <button id="importBtn" class="top-btn" title="Import links">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 11 12 16 17 11"/>
+          <line x1="12" y1="16" x2="12" y2="2"/>
+        </svg>
+      </button>
+      <button id="darkModeToggle" class="top-btn dark-toggle" title="Toggle dark mode">
+        <span class="toggle-icon">☀️</span>
+      </button>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+
+    <!-- Google Search -->
+    <div class="search-box">
+      <form id="searchForm" action="https://www.google.com/search" method="get" target="_self">
+        <input type="text" name="q" placeholder="Search Google..." autofocus>
+        <button type="submit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <!-- Background color picker -->
+      <div class="bg-colors" title="Choose background">
+        <span class="color-label">Static</span>
+        <button class="color-dot active" data-bg="gradient-1" style="background: linear-gradient(135deg, #667eea, #764ba2);"></button>
+        <button class="color-dot" data-bg="gradient-2" style="background: linear-gradient(135deg, #f093fb, #f5576c);"></button>
+        <button class="color-dot" data-bg="gradient-3" style="background: linear-gradient(135deg, #4facfe, #00f2fe);"></button>
+        <button class="color-dot" data-bg="gradient-4" style="background: linear-gradient(135deg, #43e97b, #38f9d7);"></button>
+        <button class="color-dot" data-bg="gradient-5" style="background: linear-gradient(135deg, #fa709a, #fee140);"></button>
+        <button class="color-dot" data-bg="gradient-6" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);"></button>
+        <button class="color-dot" data-bg="gradient-7" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);"></button>
+        <button class="color-dot" data-bg="gradient-8" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);"></button>
+        <span class="color-label">Animated</span>
+        <button class="color-dot" data-bg="animated-1" style="background: linear-gradient(135deg, #667eea, #764ba2);"></button>
+        <button class="color-dot" data-bg="animated-2" style="background: linear-gradient(135deg, #f093fb, #f5576c);"></button>
+        <button class="color-dot" data-bg="animated-3" style="background: linear-gradient(135deg, #4facfe, #00f2fe);"></button>
+        <button class="color-dot" data-bg="animated-4" style="background: linear-gradient(135deg, #43e97b, #38f9d7);"></button>
+      </div>
+
+      <!-- Size control + Quick action buttons -->
+      <div class="size-and-actions">
+        
+        <!-- Quick action buttons -->
+          <div class="quick-actions">
+            <button class="quick-action-btn top-btn" id="openHistory" title="History">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </button>
+            <button class="quick-action-btn top-btn" id="openBookmarks" title="Bookmarks">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+            <button class="quick-action-btn top-btn" id="openExtensions" title="Extensions">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+              </svg>
+            </button>
+            <button class="quick-action-btn top-btn" id="openDownloads" title="Downloads">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </button>
+          </div>
+
+        <!-- Size control -->
+        <div class="size-control">
+          <label for="sizeSlider">Size:</label>
+          <input type="range" id="sizeSlider" min="80" max="200" value="120" step="5">
+          <span id="sizeValue">120px</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Sections Container -->
+    <div id="allSections"></div>
+  </div>
+
+  <!-- Edit/Delete Modal -->
+  <div id="linkModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modalTitle">Add New Link</h3>
+      <input type="text" id="linkTitle" placeholder="Link title" />
+      <input type="url" id="linkUrl" placeholder="https://example.com" />
+      <div class="modal-actions">
+        <button id="saveLink">Save</button>
+        <button id="cancelModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Modal -->
+  <div id="sectionModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="sectionModalTitle">New Section</h3>
+      <input type="text" id="sectionName" placeholder="Section name (e.g. Social Media)" />
+      <div class="modal-actions">
+        <button id="saveSection">Create Section</button>
+        <button id="cancelSection">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import confirmation modal -->
+  <div id="importModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Import Links</h3>
+      <p id="importInfo"></p>
+      <div class="modal-actions">
+        <button id="replaceLinks">Replace all</button>
+        <button id="mergeLinks">Merge with existing</button>
+        <button id="cancelImport">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Section Modal -->
+  <div id="confirmDeleteModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Delete Section</h3>
+      <p id="confirmDeleteMessage">Are you sure you want to delete this section? All links in it will be lost.</p>
+      <div class="modal-actions">
+        <button id="confirmDeleteBtn" class="danger-btn">Delete</button>
+        <button id="cancelConfirmDelete">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Donate Floating Button -->
+  <div id="donateFAB" class="donate-fab" title="Support this project">
+    <span class="donate-icon">💝</span>
+  </div>
+
+  <!-- Donate Modal -->
+  <div id="donateModal" class="modal hidden">
+    <div class="modal-content donate-modal-content">
+      <h3>☕ Support This Project</h3>
+      <p class="donate-subtitle">If you enjoy this extension, consider buying me a coffee!</p>
+      
+      <div class="wallet-list">
+        <div class="wallet-item" data-address="bc1qxdsvfp46a3lts4duzq89wa40armcvsrqm20vqx">
+          <div class="wallet-icon">₿</div>
+          <div class="wallet-info">
+            <div class="wallet-name">Bitcoin</div>
+            <div class="wallet-network">BTC Network</div>
+            <div class="wallet-address">bc1qxdsvfp46a3lts4duzq89wa40armcvsrqm20vqx</div>
+          </div>
+          <button class="copy-btn" title="Copy address">📋</button>
+        </div>
+        
+        <div class="wallet-item" data-address="0xEbf39ab09C12b20553Ab2CBD4f3D50728fa295Ca">
+          <div class="wallet-icon">Ξ</div>
+          <div class="wallet-info">
+            <div class="wallet-name">Ethereum</div>
+            <div class="wallet-network">ERC-20 Network</div>
+            <div class="wallet-address">0xEbf39ab09C12b20553Ab2CBD4f3D50728fa295Ca</div>
+          </div>
+          <button class="copy-btn" title="Copy address">📋</button>
+        </div>
+        
+        <div class="wallet-item" data-address="0xEbf39ab09C12b20553Ab2CBD4f3D50728fa295Ca">
+          <div class="wallet-icon">🔶</div>
+          <div class="wallet-info">
+            <div class="wallet-name">BNB</div>
+            <div class="wallet-network">BSC Network (BEP-20)</div>
+            <div class="wallet-address">0xEbf39ab09C12b20553Ab2CBD4f3D50728fa295Ca</div>
+          </div>
+          <button class="copy-btn" title="Copy address">📋</button>
+        </div>
+        
+        <div class="wallet-item" data-address="0xEbf39ab09C12b20553Ab2CBD4f3D50728fa295Ca">
+          <div class="wallet-icon">💵</div>
+          <div class="wallet-info">
+            <div class="wallet-name">USDT</div>
+            <div class="wallet-network">BSC Network (BEP-20)</div>
+            <div class="wallet-address">0xEbf39ab09C12b20553Ab2CBD4f3D50728fa295Ca</div>
+          </div>
+          <button class="copy-btn" title="Copy address">📋</button>
+        </div>
+      </div>
+      
+      <div class="modal-actions">
+        <button id="closeDonate">Close</button>
+      </div>
+    </div>
+  </div>
+
+      <!-- Minimized Notes Bar -->
+  <div id="minimizedBar" class="minimized-bar empty"></div>
+  
+  <!-- Notes Container -->
+  <div id="notesContainer"></div>
+
+    <!-- Notes Floating Button -->
+  <div id="notesFAB" class="notes-fab" title="Notes">
+    <span class="notes-icon">📝</span>
+  </div>
+
+  <!-- Notes Modal -->
+  <div id="notesModal" class="modal hidden">
+    <div class="modal-content notes-modal-content">
+      <div class="notes-header">
+        <h3>📝 Notes</h3>
+        <button id="closeNotes" class="notes-close-btn">✕</button>
+      </div>
+      <textarea id="notesTextarea" class="notes-textarea" placeholder="Write your notes here..."></textarea>
+      <div class="notes-footer">
+        <span id="notesStatus" class="notes-status">💾 Saved</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
