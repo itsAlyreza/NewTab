@@ -10,6 +10,19 @@
 
 ## ✨ Features
 
+✨ Features
+🔗 Unlimited links with custom sections
+🎨 12 beautiful backgrounds (static + animated gradients)
+🌙 Dark mode with sun/moon toggle
+📝 Multiple sticky notes with drag, minimize, and color themes
+🔄 Drag & drop to reorder links
+📥 Import/Export links as JSON
+🖼️ Favicons with offline caching
+🔍 Built-in Google search bar
+⚡ Quick access buttons for History, Bookmarks, Extensions, Downloads
+💝 Donate button with crypto wallet addresses
+
+
 ### Link Management
 - **Unlimited Links** — Add as many links as you want, no limits
 - **Sections** — Organize links into custom sections like Work, Social, Entertainment
@@ -83,23 +96,6 @@ Click **+ New Section** at the bottom, give it a name, and start adding links to
 - **Change background:** Click any colored dot in the control bar
 - **Toggle dark mode:** Click the sun/moon button in the top-right
 - **Resize cards:** Use the size slider
-
----
-
-## 📁 Project Structure
-newtab-unlimited-links/
-├── manifest.json
-├── newtab.html
-├── newtab.css
-├── newtab.js
-├── icons/
-│ ├── icon16.png
-│ ├── icon48.png
-│ └── icon128.png
-└── screenshots/
-├── preview.png
-├── dark-mode.png
-└── notes.png
 
 ---
 
