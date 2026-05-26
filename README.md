@@ -41,14 +41,6 @@
 
 ---
 
-## 📸 Screenshots
-
-![Preview](screenshots/preview.png)
-![Dark Mode](screenshots/dark-mode.png)
-![Sticky Notes](screenshots/notes.png)
-
----
-
 ## 📥 Installation
 
 ### Chrome Web Store
@@ -108,7 +100,6 @@ newtab-unlimited-links/
 ├── preview.png
 ├── dark-mode.png
 └── notes.png
-
 
 ---
 
