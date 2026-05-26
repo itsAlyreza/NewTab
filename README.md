@@ -10,17 +10,17 @@
 
 ## ✨ Features
 
-✨ Features
-🔗 Unlimited links with custom sections
-🎨 12 beautiful backgrounds (static + animated gradients)
-🌙 Dark mode with sun/moon toggle
-📝 Multiple sticky notes with drag, minimize, and color themes
-🔄 Drag & drop to reorder links
-📥 Import/Export links as JSON
-🖼️ Favicons with offline caching
-🔍 Built-in Google search bar
-⚡ Quick access buttons for History, Bookmarks, Extensions, Downloads
-💝 Donate button with crypto wallet addresses
+✨ Features:  
+🔗 Unlimited links with custom sections  
+🎨 12 beautiful backgrounds (static + animated gradients)  
+🌙 Dark mode with sun/moon toggle  
+📝 Multiple sticky notes with drag, minimize, and color themes  
+🔄 Drag & drop to reorder links  
+📥 Import/Export links as JSON  
+🖼️ Favicons with offline caching  
+🔍 Built-in Google search bar  
+⚡ Quick access buttons for History, Bookmarks, Extensions, Downloads  
+💝 Donate button with crypto wallet addresses  
 
 
 ### Link Management
